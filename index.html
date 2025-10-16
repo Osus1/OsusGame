@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> أُسُـس</title>
+<style>
+/* --- خط LENOS --- */
+@font-face {
+  font-family: 'LENOS';
+  src: url('./fonts/Lenos-Bold.otf') format('otf');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --purple:#5b2d8e;
+  --orange:#ff8a00;
+  --bg-gradient: linear-gradient(135deg,var(--purple),var(--orange));
+  --card:#ffffffee;
+  --glass: rgba(255,255,255,0.06);
+  --accent:#f9f4ed;
+  --text-dark:#042141;
+  --success:#2d9a4a;
+  --danger:#e14b4b;
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family: 'LENOS', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: var(--bg-gradient);
+  color:white;
+  padding:20px;
+}
+
+.wrap{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  max-width:1200px;
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(11,17,40,0.35);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+}
+
+/* LEFT */
+.stage{
+  padding:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:12px;
+}
+
+.logo-img{
+  width:76px;
+  height:76px;
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:white;
+}
+
+.brand h1{
+  font-size:22px;
+  font-weight:700;
+}
+
+.brand p{
+  font-size:13px;
+  opacity:0.95;
+}
+
+/* question card */
+.center-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding:18px;
+  color: var(--text-dark);
+  margin-top:18px;
+}
+
+.q-text{
+  font-weight:700;
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.choice{
+  background: var(--accent);
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  text-align:right;
+  border:2px solid rgba(0,0,0,0.04);
+}
+
+.choice.correct{background:var(--success);color:white;}
+.choice.wrong{background:var(--danger);color:white;}
+.choice.disabled{pointer-events:none;opacity:0.6;}
+
+/* controls */
+.controls{display:flex;gap:12px;margin-top:16px;}
+.controls .btn{padding:10px 14px;border:none;border-radius:10px;font-weight:700;cursor:pointer;}
+.controls .btn.primary{background:var(--purple);color:white;}
+.controls .btn.ghost{background:transparent;border:2px solid rgba(4,33,65,0.1);color:white;}
+
+/* RIGHT: leaderboard */
+.sidebar{
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.stat{
+  background:rgba(255,255,255,0.06);
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.stat .num{font-size:36px;font-weight:900;color:var(--accent);}
+
+.leaderboard{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.lb-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.04);
+  font-weight:700;
+}
+
+.podium{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-top:12px;
+}
+
+.pod{
+  text-align:center;
+  background:white;
+  color:var(--text-dark);
+  padding:10px;
+  border-radius:10px;
+  min-width:90px;
+  box-shadow:0 8px 18px rgba(4,33,65,0.06);
+}
+
+.pod .pos{font-size:20px;font-weight:900;color:var(--purple);}
+.pod .name{margin-top:6px;font-weight:900;font-size:16px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="brand">
+      <div class="logo-img"><img src="Photo/شعار اسس الاساسي كتابه سوداء (عرضي).png" alt="شعار أسس" style="width:100%;height:100%;object-fit:contain;"></div>
+      <div>
+        <h1>أُسُـس</h1>
+       
+      </div>
+    </div>
+
+    <div class="center-card">
+      <div id="question-area">
+        <div class="q-text" id="q-text">اضغط ابدأ لتبدأ اللعبة</div>
+        <div class="choices" id="choices"></div>
+        <div class="controls">
+          <button class="btn primary" id="next-btn">ابدأ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="stat">النقاط<div class="num" id="score">0</div></div>
+    <div class="stat">اللاعب الحالي<div class="num" id="cur-player">---</div></div>
+    <div class="stat">
+      لوحة المراكز
+      <div class="leaderboard" id="leaderboard"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:'أي من التالي يُعَد "إعلامًا مرئيًا"؟',choices:['الرسائل النصية','الفيديو والصور','البث الإذاعي','البودكاست'],answer:1},
+  {q:'ما تعريف المصدر الأولي؟',choices:['ملخص تقرير','مادة أصلية','مقالة','تغريدة'],answer:1},
+  {q:'ما الهدف من العلاقات العامة؟',choices:['زيادة التكاليف','تصميم المنتجات','بناء صورة إيجابية','إدارة الخوادم'],answer:2},
+  {q:'أي منصة مناسبة لمقاطع الفيديو القصيرة؟',choices:['تيك توك','مجلة','بريد إلكتروني','بودكاست'],answer:0},
+  {q:'أي نوع إعلام يعتمد على الصوت فقط؟',choices:['التلفزيون','الراديو','المجلات','الانفوجرافيك'],answer:1},
+  {q:'ما المقصود بالإعلام التفاعلي؟',choices:['البث المباشر فقط','التفاعل مع الجمهور','الإعلانات الممولة','النشرات الورقية'],answer:1},
+  {q:'أي من التالي يُصنّف كإعلام رقمي؟',choices:['البودكاست','الصحف الورقية','الملصقات','الرسائل الداخلية'],answer:0},
+  {q:'أي من وسائل الإعلام التالية تُستخدم للتسويق؟',choices:['التلفزيون','الراديو','وسائل التواصل الاجتماعي','جميع ما ذكر'],answer:3},
+  {q:'ما هو شعار أسس؟',choices:['#أنت_الأساس','#حيثُ_يُبنى_مالا_يُرى','#حيث_يُبنى_ما_يُرى','#أوتاد'],answer:1},
+];
+
+
+let players = [];
+let currentPlayer = '';
+let playerIndex = 0;
+let score=0;
+
+const qText=document.getElementById('q-text');
+const choicesEl=document.getElementById('choices');
+const nextBtn=document.getElementById('next-btn');
+const scoreEl=document.getElementById('score');
+const curPlayerEl=document.getElementById('cur-player');
+const lb=document.getElementById('leaderboard');
+
+nextBtn.addEventListener('click', startGame);
+
+function startGame(){
+  currentPlayer=prompt('ادخل اسم اللاعب:','ضيف') || 'ضيف';
+  curPlayerEl.textContent=currentPlayer;
+  score=0;
+  scoreEl.textContent=score;
+  playerIndex=0;
+  showQuestion();
+  nextBtn.style.display='none';
+}
+
+function showQuestion(){
+  const q=QUESTIONS[playerIndex];
+  qText.textContent=q.q;
+  choicesEl.innerHTML='';
+  q.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';
+    btn.textContent=c;
+    btn.onclick=()=>selectAnswer(i,btn);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(i,btn){
+  const q=QUESTIONS[playerIndex];
+  const all=document.querySelectorAll('.choice');
+  all.forEach(c=>c.classList.add('disabled'));
+  if(i===q.answer){btn.classList.add('correct');score+=10;}else{btn.classList.add('wrong');}
+  scoreEl.textContent=score;
+  playerIndex++;
+  if(playerIndex<QUESTIONS.length){
+    setTimeout(showQuestion,600);
+  } else{
+    endPlayer();
+  }
+}
+
+function endPlayer(){
+  players.push({name:currentPlayer,score});
+  updateLeaderboard();
+  nextBtn.style.display='inline-block';
+  nextBtn.textContent='ابدأ كلاعب جديد';
+  nextBtn.onclick=startGame;
+  qText.textContent='انتهت الأسئلة!';
+  choicesEl.innerHTML='';
+}
+
+function updateLeaderboard(){
+  lb.innerHTML='';
+  const sorted=[...players].sort((a,b)=>b.score-a.score);
+  sorted.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='lb-row';
+    row.textContent=`${i+1}. ${p.name} — ${p.score} نقطة`;
+    lb.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
+
